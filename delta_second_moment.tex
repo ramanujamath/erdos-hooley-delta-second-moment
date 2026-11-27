@@ -1,4 +1,4 @@
-% Editable LaTeX reconstruction of hungary_period_revised(1).pdf.
+% A two-frequency bound for the second moment of the Erdos--Hooley Delta-function.
 % Compile twice with pdfLaTeX to resolve cross-references.
 % The bibliography is included below; no external .bib file is required.
 \documentclass[11pt,letterpaper]{article}
@@ -16,6 +16,8 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
 
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\Mz}{\mathcal{M}_z}
@@ -40,17 +42,18 @@ of the Erd\H{o}s--Hooley Delta-function}
 Let $\Delta(n)$ be the largest number of divisors of $n$ in an interval of
 logarithmic length one. We give a two-frequency Fourier argument for the
 estimate $\sum_{n\le x}\Delta(n)^2\asymp x\log x$. More generally, for a
-nonnegative multiplicative weight $\rho$ of prime mean $z>16/17$, bounded
+nonnegative multiplicative weight $\rho$ of prime mean $z>8/9$, bounded
 on prime powers and satisfying a prime number theorem with a logarithmic
 saving, the argument gives
 $\sum_{n\le x}\rho(n)\Delta(n)^2\asymp_\rho x(\log x)^{4z-3}$.
-At $z=16/17$ the upper bound has one additional factor $\log\log x$.
+At $z=8/9$ the upper bound has one additional factor $\log\log x$.
 For fixed $0<\varepsilon<1$, the same upper bounds hold in intervals
 $(x,x+y]$ with $x^\varepsilon\le y\le x$, with the leading $x$ replaced
-by $y$. The main estimate retains a positive quadratic defect in the
-arithmetic--geometric mean inequality for two local Fourier factors.
-This produces decay in the difference of the frequencies and makes the
-resulting double integral convergent.
+by $y$. The main estimate bounds the product of two local Fourier
+factors by an explicit trigonometric minorant of degree three. This
+minorant keeps a positive defect, which produces decay of order
+$(1+|\theta-\phi|\log x)^{-z/4}$ in the difference of the frequencies
+and makes the resulting double integral convergent.
 \end{abstract}
 
 \noindent\textit{2020 Mathematics Subject Classification.}
@@ -100,17 +103,17 @@ This is the weight class of de la Bret\`eche and Tenenbaum \cite{BT}.
 It contains $\rho(n)=z^{\omega(n)}$.
 
 \begin{theorem}\label{thm:main}
-Let $z\ge16/17$ and $\rho\in\Mz$. If $z>16/17$, then
+Let $z\ge8/9$ and $\rho\in\Mz$. If $z>8/9$, then
 \begin{equation}\label{eq:weighted-moment}
   \sum_{n\le x}\rho(n)\Delta(n)^2
   \asymp_\rho x(\log x)^{4z-3}
   \qquad (x\ge3).
 \end{equation}
-If $z=16/17$, then
+If $z=8/9$, then
 \begin{equation}\label{eq:endpoint}
-  x(\log x)^{13/17}
+  x(\log x)^{5/9}
   \ll_\rho\sum_{n\le x}\rho(n)\Delta(n)^2
-  \ll_\rho x(\log x)^{13/17}\log(2+\log x).
+  \ll_\rho x(\log x)^{5/9}\log(2+\log x).
 \end{equation}
 In particular,
 \begin{equation}\label{eq:unweighted}
@@ -119,14 +122,14 @@ In particular,
 \end{theorem}
 
 \begin{theorem}\label{thm:short}
-Let $0<\varepsilon<1$, $z\ge16/17$, and $\rho\in\Mz$.
-If $z>16/17$, then uniformly for $x\ge3$ and $x^\varepsilon\le y\le x$,
+Let $0<\varepsilon<1$, $z\ge8/9$, and $\rho\in\Mz$.
+If $z>8/9$, then uniformly for $x\ge3$ and $x^\varepsilon\le y\le x$,
 \begin{equation}\label{eq:short}
   \sum_{x<n\le x+y}\rho(n)\Delta(n)^2
   \ll_{\rho,\varepsilon}y(\log x)^{4z-3}.
 \end{equation}
-For $z=16/17$, the right-hand side may be replaced by
-$y(\log x)^{13/17}\log(2+\log x)$.
+For $z=8/9$, the right-hand side may be replaced by
+$y(\log x)^{5/9}\log(2+\log x)$.
 \end{theorem}
 
 In the author version of \cite{BT} dated 9 October 2026, de la Bret\`eche
@@ -134,14 +137,20 @@ and Tenenbaum establish \eqref{eq:weighted-moment} for $z>1$ by taking
 $t=2$ in their Theorem 1.3. At $z=1$, their Theorem 1.4 gives the upper
 bound $x\log x\log\log x\sqrt{\log\log\log x}$.
 Theorem \ref{thm:main} removes the iterated logarithmic factors at $z=1$
-and extends the known order of magnitude to $16/17<z<1$.
+and extends the known order of magnitude to $8/9<z<1$.
 
 For background on the function and its mean value, see \cite{Hooley,KT}.
 The proof rests on the joint estimate \eqref{eq:two-frequency}:
 discarding its factor involving $|\theta-\phi|$ gives a divergent
 limiting integral at $z=1$. Keeping that factor is decisive.
+The factor comes from Lemma \ref{lem:minorant}, an explicit
+trigonometric minorant for the product of two local factors
+$|\cos(a/2)\cos(b/2)|$; its exponent $z/4$ determines the threshold
+$8/9$. Section \ref{sec:remarks} discusses how far this exponent can be
+pushed.
 The passage from harmonic sums over squarefree integers to ordinary
-averages uses the existing transference lemma of \cite{BT}.
+averages uses the existing transference lemma of \cite{BT}, and the
+lower bounds are those of \cite{BT}.
 Theorem \ref{thm:short} follows from Theorem \ref{thm:main} by the
 short-sum theorem of Nair and Tenenbaum \cite[Theorem 1]{NT}.
 Indeed, their theorem applied to $F(n)=\rho(n)\Delta(n)^2$ and the
@@ -161,9 +170,10 @@ bound in \cite[Corollary 1.5]{BT}.
 Proposition \ref{prop:two-frequency} is proved in Section 3.
 Section 4 integrates this estimate and completes the proof of
 Theorem \ref{thm:main} using the lower bound and transference result
-of \cite{BT}. Section 5 gives the divisor-pair application.
+of \cite{BT}. Section 5 gives the divisor-pair application, and
+Section \ref{sec:remarks} contains remarks on the limits of the method.
 The results determine orders of magnitude; they do not provide a
-leading constant or settle the weighted range below $16/17$.
+leading constant or settle the weighted range below $8/9$.
 
 \section{Prime sums and a concentration majorant}
 
@@ -172,22 +182,67 @@ For each real $x\ge3$, put $T=\log x$. For $w\ge0$, define
 \[
   S_\rho(x)=\sum_{p<x}\frac{\rho(p)}p,
   \qquad
-  H_x(w)=\sum_{p<x}\frac{\rho(p)}p(1-\cos(w\log p)).
+  H_x(w)=\sum_{p<x}\frac{\rho(p)}p(1-\cos(w\log p)),
+  \qquad
+  L(w)=\log(1+wT).
 \]
-The following standard prime-sum estimates are the partial-summation
-estimates of \cite[(5.9)]{BT}, in their uniform form on the fixed
-frequency interval $[0,2]$.
+The following prime-sum estimates are the partial-summation estimates
+of \cite[(5.9)]{BT}, which are stated there for frequencies in $[0,1]$.
+We need them on the fixed interval $[0,3]$, so we include the short
+proof.
 
 \begin{lemma}\label{lem:prime-sums}
-For $\rho\in\Mz$,
+Let $W\ge1$. For $\rho\in\Mz$,
 \begin{equation}\label{eq:prime-sums}
   S_\rho(x)=z\log T+O_\rho(1),
   \qquad
-  H_x(w)=z\log(1+wT)+O_\rho(1)
-  \quad (0\le w\le2),
+  H_x(w)=zL(w)+O_{\rho,W}(1)
+  \quad (0\le w\le W),
 \end{equation}
 uniformly in $x\ge3$ and $w$.
 \end{lemma}
+
+\begin{proof}
+The first estimate follows from \eqref{eq:prime-mean} by partial
+summation. The same partial summation, with $A_\rho(y)\ll_\rho y$,
+gives $\sum_{p\le y}\rho(p)(\log p)^2/p\ll_\rho(\log y)^2$ for $y\ge2$.
+
+Since $0\le1-\cos v\le v^2/2$, the primes $p\le y_0:=\min(x,e^{1/w})$
+contribute
+$\ll_\rho w^2(\log y_0)^2\le1$ to $H_x(w)$. If $wT\le1$, then $y_0=x$
+and $L(w)\le\log2$, which proves the claim. Suppose $wT>1$, so that
+$L(w)=\log(wT)+O(1)$. By the first estimate, applied with $x$ and with
+$y_0$, the primes $y_0<p<x$ contribute
+$z\log(wT)+O_{\rho,W}(1)$ to $\sum\rho(p)/p$. (If $y_0<3$, then
+$1/w<\log3$, and both $S_\rho(y_0)$ and $\log(1/w)$ are $O_W(1)$.) It remains to show that
+\[
+  \Sigma:=\sum_{y_1<p<x}\frac{\rho(p)\cos(w\log p)}p\ll_{\rho,W}1,
+  \qquad y_1:=\max(2,y_0).
+\]
+The primes in $(y_0,y_1]$ contribute $O(1)$ to the difference, as
+$y_1\le2$ when $y_1\ne y_0$. Write
+$g(y)=\cos(w\log y)/(y\log y)$ and $E(y)=A_\rho(y)-zy$. Then
+\[
+  \Sigma=z\int_{y_1}^x g(y)\,\mathrm{d}y
+  +\bigl[E(y)g(y)\bigr]_{y_1}^{x}
+  -\int_{y_1}^x E(y)g'(y)\,\mathrm{d}y .
+\]
+The first integral equals $z\int_{w\log y_1}^{wT}(\cos v/v)\,\mathrm{d}v$,
+whose lower limit is at least $w\log y_0=1$; it is therefore $O(1)$. The boundary term is $\ll_\rho(\log y_1)^{-c-1}\ll1$.
+Since $g'(y)\ll(1+w)/(y^2\log y)$, the last integral is
+\[
+  \ll_\rho(1+W)\int_2^\infty\frac{\mathrm{d}y}{y(\log y)^{1+c}}
+  \ll_{\rho,W}1.
+\]
+This proves the lemma.
+\end{proof}
+
+We use Lemma \ref{lem:prime-sums} with $W=3$, so all implied constants
+below depend only on $\rho$. We shall also use the elementary inequality
+\begin{equation}\label{eq:L-dilate}
+  L(w)\le L(\lambda w)\le L(w)+\log\lambda
+  \qquad (w\ge0,\ \lambda\ge1).
+\end{equation}
 
 Let $i$ denote the imaginary unit. For a positive integer $n$ and
 $\theta\in\R$, define the divisor Fourier sum
@@ -208,6 +263,65 @@ There is an absolute constant $C$ such that
 
 \section{The two-frequency estimate}
 
+\subsection{A trigonometric minorant}
+
+For real $v$ write $C(v)=1-\cos v$.
+
+\begin{lemma}\label{lem:minorant}
+For real numbers $a$ and $b$, put $A=|\cos(a/2)|$ and $B=|\cos(b/2)|$.
+Then
+\begin{equation}\label{eq:minorant}
+\begin{aligned}
+  4-4AB\ \ge\ {}&\tfrac{33}{32}\bigl(C(a)+C(b)\bigr)
+     -\tfrac18\bigl(C(2a)+C(2b)\bigr)
+     +\tfrac1{32}\bigl(C(3a)+C(3b)\bigr)\\
+  &+\tfrac14\bigl(C(a+b)+C(a-b)\bigr)
+     -\tfrac1{32}\bigl(C(2a+b)+C(2a-b)+C(a+2b)+C(a-2b)\bigr).
+\end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $R(a,b)$ denote the right-hand side, and put $X=\cos a$, $Y=\cos b$.
+Using $\cos2a=2X^2-1$, $\cos3a=4X^3-3X$, $\cos(a+b)+\cos(a-b)=2XY$, and
+$\cos(2a+b)+\cos(2a-b)=2(2X^2-1)Y$, together with the same identities
+with $a$ and $b$ exchanged, a direct expansion gives
+\[
+  R(a,b)=2-X-Y+\frac{(X-Y)^2}{4}-\frac{(X+Y)(X-Y)^2}{8};
+\]
+here we used $X^3+Y^3-X^2Y-XY^2=(X+Y)(X-Y)^2$.
+Since $X=2A^2-1$ and $Y=2B^2-1$, this is
+\[
+  R(a,b)=4-2A^2-2B^2+(A^2-B^2)^2(2-A^2-B^2).
+\]
+Put $s=A^2+B^2\in[0,2]$. Then
+\[
+  4-4AB-R(a,b)
+  =2(A-B)^2-(A-B)^2(A+B)^2(2-s)
+  =(A-B)^2\bigl\{2-(A+B)^2(2-s)\bigr\}.
+\]
+Since $(A+B)^2\le2s$ and $s(2-s)\le1$, the expression in braces is
+nonnegative.
+\end{proof}
+
+\begin{remark}\label{rem:degree-two}
+The inequality $(A-B)^2\ge(\cos a-\cos b)^2/16$, which follows from
+$(A^2-B^2)^2\le4(A-B)^2$, gives a minorant of degree two:
+\[
+  4-4AB\ge C(a)+C(b)
+  +\tfrac18\bigl(C(a+b)+C(a-b)\bigr)
+  -\tfrac1{16}\bigl(C(2a)+C(2b)\bigr).
+\]
+Used in the argument below it leads to the weaker decay exponent $z/8$
+in \eqref{eq:two-frequency}, and hence to the threshold $16/17$.
+Within minorants of that shape the constant $1/16$ cannot be improved,
+because $(A-B)^2/(\cos a-\cos b)^2=1/(4(A+B)^2)$ tends to $1/16$ as
+$a,b\to0$. The cubic terms in \eqref{eq:minorant} are what allow the
+larger exponent $z/4$.
+\end{remark}
+
+\subsection{The joint estimate}
+
 Let $\Sx$ be the finite set of all squarefree positive integers (that
 is, integers divisible by no prime square) whose prime factors are less
 than $x$, including $1$. No condition $n\le x$ is imposed in this
@@ -223,7 +337,7 @@ Uniformly for $0\le\theta,\phi\le1$,
 \begin{equation}\label{eq:two-frequency}
   F_x(\theta,\phi)\ll_\rho
   \frac{T^{4z}}
-  {(1+\theta T)^z(1+\phi T)^z(1+|\theta-\phi|T)^{z/8}}.
+  {(1+\theta T)^z(1+\phi T)^z(1+|\theta-\phi|T)^{z/4}}.
 \end{equation}
 \end{proposition}
 
@@ -233,62 +347,47 @@ For each $p<x$ write
   A_p=|\cos(\theta\log p/2)|,
   \qquad B_p=|\cos(\phi\log p/2)|.
 \]
-Multiplicativity on squarefree integers gives the exact finite Euler
-product
+For squarefree $n$ we have
+$|\tau(n,\theta)|=\prod_{p\mid n}|1+p^{i\theta}|=\prod_{p\mid n}2A_p$.
+Multiplicativity therefore gives the exact finite Euler product
 \begin{equation}\label{eq:euler-product}
   F_x(\theta,\phi)=\prod_{p<x}
   \left(1+\frac{4\rho(p)A_pB_p}{p}\right).
 \end{equation}
-For real numbers $a$ and $b$, put $A=|\cos(a/2)|$ and
-$B=|\cos(b/2)|$. Then
-\begin{equation}\label{eq:quadratic-identity}
-  4AB=2+\cos a+\cos b-2(A-B)^2.
-\end{equation}
-Set
-\[
-  D_x(\theta,\phi)=\sum_{p<x}\frac{\rho(p)}p(A_p-B_p)^2.
-\]
-Using $\log(1+v)\le v$ for $v\ge0$ in \eqref{eq:euler-product}, and
-then \eqref{eq:quadratic-identity}, we obtain
+Using $\log(1+v)\le v$ for $v\ge0$, we obtain
 \begin{equation}\label{eq:log-bound}
   \log F_x(\theta,\phi)\le
-  4S_\rho(x)-H_x(\theta)-H_x(\phi)-2D_x(\theta,\phi).
+  4S_\rho(x)-\sum_{p<x}\frac{\rho(p)}p\,(4-4A_pB_p).
 \end{equation}
 
-Since $0\le A,B\le1$, we have $(A^2-B^2)^2\le4(A-B)^2$.
-As $A^2-B^2=(\cos a-\cos b)/2$, this yields
-\[
-  (A-B)^2\ge\frac{(\cos a-\cos b)^2}{16}.
-\]
-This inequality remains valid when $A+B=0$, without division.
-The identity
-\[
-  (\cos a-\cos b)^2
-  =1+\tfrac12\cos(2a)+\tfrac12\cos(2b)
-  -\cos(a-b)-\cos(a+b)
-\]
-therefore gives
-\begin{align}\label{eq:defect-prime-sums}
-  16D_x(\theta,\phi)
-  &\ge H_x(|\theta-\phi|)+H_x(\theta+\phi)
-      -\tfrac12H_x(2\theta)-\tfrac12H_x(2\phi)\notag\\
-  &=z\log(1+|\theta-\phi|T)
-    +z\log\frac{1+(\theta+\phi)T}
-    {\sqrt{(1+2\theta T)(1+2\phi T)}}+O_\rho(1).
-\end{align}
-All four arguments of $H_x$ lie in $[0,2]$, so the use of
-Lemma \ref{lem:prime-sums} is uniform, including coincident or zero
-frequencies. The second logarithm is nonnegative, since
-\[
-  \{1+(\theta+\phi)T\}^2-(1+2\theta T)(1+2\phi T)
-  =(\theta-\phi)^2T^2.
-\]
-It follows that
-\begin{equation}\label{eq:defect-bound}
-  D_x(\theta,\phi)\ge
-  \frac z{16}\log(1+|\theta-\phi|T)-O_\rho(1).
+Apply Lemma \ref{lem:minorant} with $a=\theta\log p$ and
+$b=\phi\log p$, multiply by $\rho(p)/p$, and sum over $p<x$. Since
+$C$ is even, $\sum_{p<x}\rho(p)C(w\log p)/p=H_x(|w|)$ for real $w$.
+Every frequency that occurs has absolute value at most $3$, so
+Lemma \ref{lem:prime-sums} applies uniformly. Put $\delta=|\theta-\phi|$.
+Using \eqref{eq:L-dilate} to replace $L(2\theta)$ and $L(3\theta)$ by
+$L(\theta)+O(1)$, and similarly for $\phi$, we obtain
+\begin{equation}\label{eq:defect-sum}
+\begin{aligned}
+  \frac1z\sum_{p<x}\frac{\rho(p)}p\,(4-4A_pB_p)
+  \ge{}&\tfrac{15}{16}\bigl(L(\theta)+L(\phi)\bigr)
+  +\tfrac14L(\theta+\phi)+\tfrac14L(\delta)\\
+  &-\tfrac1{32}\bigl(L(2\theta+\phi)+L(|2\theta-\phi|)
+     +L(\theta+2\phi)+L(|\theta-2\phi|)\bigr)-O_\rho(1).
+\end{aligned}
 \end{equation}
-Substituting \eqref{eq:prime-sums} and \eqref{eq:defect-bound} into
+Here $\tfrac{15}{16}=\tfrac{33}{32}-\tfrac18+\tfrac1{32}$.
+Each of the four arguments in the last line is at most
+$2(\theta+\phi)$, so by \eqref{eq:L-dilate} each of the four terms is
+at most $L(\theta+\phi)+\log2$. Moreover
+$L(\theta+\phi)\ge\max\{L(\theta),L(\phi)\}\ge\frac12(L(\theta)+L(\phi))$.
+Hence the right-hand side of \eqref{eq:defect-sum} is at least
+\[
+  \tfrac{15}{16}\bigl(L(\theta)+L(\phi)\bigr)
+  +\tfrac18L(\theta+\phi)+\tfrac14L(\delta)-O_\rho(1)
+  \ge L(\theta)+L(\phi)+\tfrac14L(\delta)-O_\rho(1).
+\]
+Substituting this and $4S_\rho(x)=4z\log T+O_\rho(1)$ into
 \eqref{eq:log-bound}, then exponentiating, proves
 \eqref{eq:two-frequency}.
 \end{proof}
@@ -296,18 +395,18 @@ Substituting \eqref{eq:prime-sums} and \eqref{eq:defect-bound} into
 \section{The integral and the harmonic moment}
 
 \begin{lemma}\label{lem:integral}
-For $z>0$ and $T\ge1$, put $a=z/8$ and
+For $z>0$ and $T\ge1$, put $a=z/4$ and
 \[
   J_z(T)=\int_0^T\int_0^T
   \frac{\mathrm{d}u\,\mathrm{d}v}{(1+u)^z(1+v)^z(1+|u-v|)^a}.
 \]
-For $z>16/17$ we have $J_z(T)\asymp_z1$.
-For $z=16/17$ we have $J_z(T)\asymp\log(2+T)$.
+For $z>8/9$ we have $J_z(T)\asymp_z1$.
+For $z=8/9$ we have $J_z(T)\asymp\log(2+T)$.
 \end{lemma}
 
 \begin{proof}
 By symmetry it suffices to integrate over $0\le v\le u\le T$.
-First suppose $16/17\le z<1$, so $0<a<1$.
+First suppose $8/9\le z<1$, so $0<a<1$.
 On $0\le v\le u/2$ the integral in $v$ is at most a constant
 depending on $z$ times
 \[
@@ -321,32 +420,65 @@ On $u/2\le v\le u$ it is at most
 \]
 where $s=u-v$. Thus
 \[
-  J_z(T)\ll_z\int_0^T(1+u)^{1-17z/8}\,\mathrm{d}u.
+  J_z(T)\ll_z\int_0^T(1+u)^{1-9z/4}\,\mathrm{d}u.
 \]
-This is bounded when $17z/8>2$ and is $O(\log(2+T))$ when $17z/8=2$.
+This is bounded when $9z/4>2$ and is $O(\log(2+T))$ when $9z/4=2$.
 The remaining upper bound follows because $J_z(T)$ is decreasing in $z$.
 
-For the lower bound when $z>16/17$, use $J_z(T)\ge J_z(1)>0$.
-At $z=16/17$, restriction to $1\le u\le T$ and $u/4\le v\le u/2$
+For the lower bound when $z>8/9$, use $J_z(T)\ge J_z(1)>0$.
+At $z=8/9$, restriction to $1\le u\le T$ and $u/4\le v\le u/2$
 gives
 \[
-  J_{16/17}(T)\gg\int_1^T\frac{\mathrm{d}u}u=\log T.
+  J_{8/9}(T)\gg\int_1^T\frac{\mathrm{d}u}u=\log T.
 \]
-Together with $J_{16/17}(T)\ge J_{16/17}(1)>0$, this proves the
+Together with $J_{8/9}(T)\ge J_{8/9}(1)>0$, this proves the
 endpoint comparison for every $T\ge1$.
 \end{proof}
 
 Put
 \[
-  Q_\rho(x)=\sum_{n\in\Sx}\frac{\rho(n)\Delta(n)^2}{n}.
+  Q_\rho(x)=\sum_{n\in\Sx}\frac{\rho(n)\Delta(n)^2}{n},
+  \qquad
+  P_\rho(x)=\sum_{n\in\Sx}\frac{\rho(n)}{n}=\prod_{p<x}\Bigl(1+\frac{\rho(p)}p\Bigr).
 \]
+Since $\rho$ is bounded on primes, $\log P_\rho(x)=S_\rho(x)+O_\rho(1)$,
+so $P_\rho(x)\asymp_\rho T^z$ by Lemma \ref{lem:prime-sums}.
+
+\begin{lemma}\label{lem:transference}
+For $z>0$ and $\rho\in\Mz$,
+\begin{equation}\label{eq:transference}
+  \sum_{n\le x}\rho(n)\Delta(n)^2
+  \ll_\rho\frac{x}{\log x}Q_\rho(x),
+  \qquad
+  \sum_{n\le x}\rho(n)\Delta(n)^2
+  \gg_\rho x(\log x)^{\max\{4z-2,\,z\}-1}
+  \qquad (x\ge3).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The expectation $\mathbb{E}_{x,\rho}$ of \cite[Section 2]{BT} is taken
+with respect to the probability measure on squarefree integers with all
+prime factors less than $x$ that gives $n$ mass proportional to
+$\rho(n)/n$. Whether or not $n=1$ is included in its support, we have
+$\mathbb{E}_{x,\rho}(\Delta^2)\le Q_\rho(x)/(P_\rho(x)-1)\le
+2Q_\rho(x)/P_\rho(x)$ once $P_\rho(x)\ge2$, which holds for
+$x\ge x_0(\rho)$; for $3\le x<x_0(\rho)$ the claim is trivial.
+By \cite[Lemma 3.1]{BT} with $t=2$,
+\[
+  \sum_{n\le x}\rho(n)\Delta(n)^2
+  \ll_\rho x(\log x)^{z-1}\,\frac{Q_\rho(x)}{P_\rho(x)}
+  \ll_\rho \frac{x}{\log x}Q_\rho(x).
+\]
+The lower bound is the case $t=2$ of \cite[(1.3)]{BT}.
+\end{proof}
 
 \begin{proposition}\label{prop:harmonic}
-Let $z\ge16/17$ and $\rho\in\Mz$. If $z>16/17$, then
+Let $z\ge8/9$ and $\rho\in\Mz$. If $z>8/9$, then
 \[
   Q_\rho(x)\asymp_\rho T^{4z-2}.
 \]
-For $z=16/17$,
+For $z=8/9$,
 \[
   T^{4z-2}\ll_\rho Q_\rho(x)
   \ll_\rho T^{4z-2}\log(2+T).
@@ -366,18 +498,16 @@ $u=T\theta$, $v=T\phi$, this is
 \]
 Lemma \ref{lem:integral} proves the required upper bounds.
 
-The lower bound follows from \cite[(1.3), Lemma 3.1, and (2.4)]{BT}
-with $t=2$.
+For the lower bound, note that $4z-2\ge z$ since $z\ge2/3$. Thus the
+two inequalities in Lemma \ref{lem:transference} give
+$x T^{4z-3}\ll_\rho (x/T)Q_\rho(x)$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem \ref{thm:main}]
-By \cite[Lemma 3.1 and (2.4)]{BT},
-\begin{equation}\label{eq:transference}
-  \sum_{n\le x}\rho(n)\Delta(n)^2
-  \asymp_\rho\frac{x}{\log x}Q_\rho(x)
-  \qquad (x\ge3).
-\end{equation}
-Proposition \ref{prop:harmonic} proves the theorem.
+The upper bounds follow from the first inequality in
+\eqref{eq:transference} and Proposition \ref{prop:harmonic}. Since
+$4z-2\ge z$ for $z\ge8/9$, the second inequality in
+\eqref{eq:transference} gives the lower bound $x(\log x)^{4z-3}$.
 \end{proof}
 
 \section{Divisor pairs}
@@ -418,6 +548,51 @@ The second assertion follows by the same identity over $k\le x$
 and \eqref{eq:unweighted}.
 \end{proof}
 
+\section{Remarks on the limits of the method}\label{sec:remarks}
+
+The threshold $8/9$ is $2/(2+\beta)$ with $\beta=1/4$, where
+$(1+|\theta-\phi|T)^{-\beta z}$ is the decay factor in
+\eqref{eq:two-frequency}. The remarks below are not used in the proofs.
+
+\begin{remark}\label{rem:lp}
+Any finite minorant
+$4-4AB\ge\sum_{(j,k)}q_{jk}\,C(ja+kb)$ can replace
+Lemma \ref{lem:minorant}, provided that the resulting combination of the
+quantities $L(|j\theta+k\phi|)$ is bounded below as in the proof of
+Proposition \ref{prop:two-frequency}. In that proof, frequencies on the
+axes contribute to $L(\theta)$ and $L(\phi)$, the frequencies
+$(m,\pm m)$ contribute to $L(\theta+\phi)$ and $L(\delta)$, frequencies
+$(j,k)$ with $jk>0$ are comparable to $L(\max\{\theta,\phi\})$, and
+frequencies with $jk<0$, $|j|\ne|k|$, are bounded below only by $0$.
+Optimising over minorants with $|j|,|k|\le N$ under this bookkeeping is
+a linear programme. Its numerical solution on a fine grid gives
+$\beta\approx0.258$, $0.296$, $0.308$, and $0.311$ for $N=4$, $6$, $8$,
+and $12$. This suggests that the bookkeeping saturates near
+$\beta\approx0.31$, corresponding to a threshold near $0.865$. We have
+not certified these values rigorously.
+\end{remark}
+
+\begin{remark}\label{rem:heuristic}
+The Euler product \eqref{eq:euler-product} is exact, and
+$\log(1+v)=v+O(v^2)$, so $F_x(\theta,\phi)$ is determined, up to
+bounded factors, by $\sum_{p<x}\rho(p)\,4A_pB_p/p$. Heuristically, for
+primes with $\log p$ large compared with $1/|\theta-\phi|$ and away from
+rational relations between $\theta$ and $\phi$, the phases
+$\theta\log p/2$ and $\phi\log p/2$ are jointly equidistributed modulo
+$\pi$, and $4A_pB_p$ has mean $16/\pi^2$. This suggests that the true
+decay exponent in \eqref{eq:two-frequency} is
+$(2-16/\pi^2)z\approx0.379z$ for generic $(\theta,\phi)$. On the line
+$\theta=\phi/3$ the mean of $(A_p-B_p)^2$ is instead
+$1-3\sqrt3/(2\pi)$, which suggests that no bound of the uniform shape
+\eqref{eq:two-frequency} can have exponent larger than
+$(2-3\sqrt3/\pi)z\approx0.346z$. If the generic exponent were
+available after integration, the argument would reach
+$z>\pi^2/(2\pi^2-8)\approx0.8407$. Since $F_x$ is known up to bounded
+factors, this heuristic also suggests that squaring the majorant
+\eqref{eq:majorant} and integrating cannot by itself give
+\eqref{eq:weighted-moment} for $z<\pi^2/(2\pi^2-8)$.
+\end{remark}
+
 \section*{Acknowledgement}
 
 The author thanks the referee for the careful reading and for
@@ -428,8 +603,11 @@ to earlier work.
 
 OpenAI ChatGPT/Codex (GPT-6) assisted with literature research,
 mathematical argument development and checking, calculations, and
-manuscript preparation. The author is responsible for the content
-and final text.
+manuscript preparation. Anthropic Claude (Opus 5.5) assisted with the
+improved minorant in Lemma \ref{lem:minorant}, the resulting exponent in
+Proposition \ref{prop:two-frequency}, the numerical experiments behind
+Section \ref{sec:remarks}, and revisions of the manuscript. The author
+is responsible for the content and final text.
 
 \begin{thebibliography}{9}
 
