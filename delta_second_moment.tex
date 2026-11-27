@@ -1,0 +1,468 @@
+% Editable LaTeX reconstruction of hungary_period_revised(1).pdf.
+% Compile twice with pdfLaTeX to resolve cross-references.
+% The bibliography is included below; no external .bib file is required.
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{fancyhdr}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Mz}{\mathcal{M}_z}
+\newcommand{\Sx}{\mathcal{S}_x}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Divisor concentration and two Fourier frequencies}
+\fancyhead[R]{\small Anonymous}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+
+\title{A two-frequency bound for the second moment\\
+of the Erd\H{o}s--Hooley Delta-function}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $\Delta(n)$ be the largest number of divisors of $n$ in an interval of
+logarithmic length one. We give a two-frequency Fourier argument for the
+estimate $\sum_{n\le x}\Delta(n)^2\asymp x\log x$. More generally, for a
+nonnegative multiplicative weight $\rho$ of prime mean $z>16/17$, bounded
+on prime powers and satisfying a prime number theorem with a logarithmic
+saving, the argument gives
+$\sum_{n\le x}\rho(n)\Delta(n)^2\asymp_\rho x(\log x)^{4z-3}$.
+At $z=16/17$ the upper bound has one additional factor $\log\log x$.
+For fixed $0<\varepsilon<1$, the same upper bounds hold in intervals
+$(x,x+y]$ with $x^\varepsilon\le y\le x$, with the leading $x$ replaced
+by $y$. The main estimate retains a positive quadratic defect in the
+arithmetic--geometric mean inequality for two local Fourier factors.
+This produces decay in the difference of the frequencies and makes the
+resulting double integral convergent.
+\end{abstract}
+
+\noindent\textit{2020 Mathematics Subject Classification.}
+Primary 11N37; Secondary 11K65.
+
+\noindent\textit{Keywords.}
+Divisor concentration, Erd\H{o}s--Hooley Delta-function, multiplicative
+functions, short intervals.
+
+\section{Introduction}
+
+The distribution of divisors within short multiplicative intervals is a
+basic question in analytic number theory. The Erd\H{o}s--Hooley
+Delta-function measures the largest concentration in such an interval.
+Its second moment gives particular weight to integers with unusually
+clustered divisors and controls related counts of pairs of divisors.
+
+For a positive integer $n$ and a real number $u$, define
+\[
+  \Delta(n,u)=\#\{d\mid n:e^u<d\le e^{u+1}\},
+  \qquad
+  \Delta(n)=\sup_{u\in\R}\Delta(n,u).
+\]
+All logarithms are natural. Sums over $n$, $d$, $m$, or $k$ are over
+positive integers unless otherwise specified. The letter $p$ always
+denotes a prime, and prime-power exponents $\nu$ are positive integers.
+The symbol $\#$ denotes cardinality, and $\R$ denotes the real numbers.
+Write $\tau(n)$ for the number of positive divisors of $n$, and $\omega(n)$
+for its number of distinct prime factors. The notation $U\ll_\rho V$
+means that $|U|\le C_\rho V$ for a constant depending only on $\rho$;
+$\asymp_\rho$ means the two corresponding inequalities for nonnegative
+quantities. We also write $U=O_\rho(V)$ for $U\ll_\rho V$ and
+$U\gg_\rho V$ for $V\ll_\rho U$. Subscripts specify the permitted
+dependence of implied constants; without subscripts, constants are
+absolute. Constants may also depend on fixed parameters specified in a
+statement.
+
+For $z>0$, let $\Mz$ be the class of nonnegative multiplicative
+functions $\rho$, with $\rho(1)=1$, such that
+$\sup_{p,\nu\ge1}\rho(p^\nu)<\infty$ and, for some $c>0$,
+\begin{equation}\label{eq:prime-mean}
+  A_\rho(y):=\sum_{p\le y}\rho(p)\log p
+  =zy+O_\rho\bigl(y(\log y)^{-c}\bigr)
+  \qquad (y\ge2).
+\end{equation}
+This is the weight class of de la Bret\`eche and Tenenbaum \cite{BT}.
+It contains $\rho(n)=z^{\omega(n)}$.
+
+\begin{theorem}\label{thm:main}
+Let $z\ge16/17$ and $\rho\in\Mz$. If $z>16/17$, then
+\begin{equation}\label{eq:weighted-moment}
+  \sum_{n\le x}\rho(n)\Delta(n)^2
+  \asymp_\rho x(\log x)^{4z-3}
+  \qquad (x\ge3).
+\end{equation}
+If $z=16/17$, then
+\begin{equation}\label{eq:endpoint}
+  x(\log x)^{13/17}
+  \ll_\rho\sum_{n\le x}\rho(n)\Delta(n)^2
+  \ll_\rho x(\log x)^{13/17}\log(2+\log x).
+\end{equation}
+In particular,
+\begin{equation}\label{eq:unweighted}
+  \sum_{n\le x}\Delta(n)^2\asymp x\log x.
+\end{equation}
+\end{theorem}
+
+\begin{theorem}\label{thm:short}
+Let $0<\varepsilon<1$, $z\ge16/17$, and $\rho\in\Mz$.
+If $z>16/17$, then uniformly for $x\ge3$ and $x^\varepsilon\le y\le x$,
+\begin{equation}\label{eq:short}
+  \sum_{x<n\le x+y}\rho(n)\Delta(n)^2
+  \ll_{\rho,\varepsilon}y(\log x)^{4z-3}.
+\end{equation}
+For $z=16/17$, the right-hand side may be replaced by
+$y(\log x)^{13/17}\log(2+\log x)$.
+\end{theorem}
+
+In the author version of \cite{BT} dated 9 October 2026, de la Bret\`eche
+and Tenenbaum establish \eqref{eq:weighted-moment} for $z>1$ by taking
+$t=2$ in their Theorem 1.3. At $z=1$, their Theorem 1.4 gives the upper
+bound $x\log x\log\log x\sqrt{\log\log\log x}$.
+Theorem \ref{thm:main} removes the iterated logarithmic factors at $z=1$
+and extends the known order of magnitude to $16/17<z<1$.
+
+For background on the function and its mean value, see \cite{Hooley,KT}.
+The proof rests on the joint estimate \eqref{eq:two-frequency}:
+discarding its factor involving $|\theta-\phi|$ gives a divergent
+limiting integral at $z=1$. Keeping that factor is decisive.
+The passage from harmonic sums over squarefree integers to ordinary
+averages uses the existing transference lemma of \cite{BT}.
+Theorem \ref{thm:short} follows from Theorem \ref{thm:main} by the
+short-sum theorem of Nair and Tenenbaum \cite[Theorem 1]{NT}.
+Indeed, their theorem applied to $F(n)=\rho(n)\Delta(n)^2$ and the
+polynomial $X$ gives
+\[
+  \sum_{x<n\le x+y}F(n)
+  \ll_{\rho,\varepsilon}\frac{y}{\log x}
+  \sum_{n\le x}\frac{F(n)}{n}.
+\]
+Its growth hypothesis follows from
+$F(ab)\le\rho(a)\tau(a)^2F(b)$ when $a$ and $b$ are coprime, and the
+boundedness of $\rho$ on prime powers. Partial summation and
+Theorem \ref{thm:main} give the stated bounds, including the endpoint.
+This also yields a short-interval divisor-pair estimate improving the
+bound in \cite[Corollary 1.5]{BT}.
+
+Proposition \ref{prop:two-frequency} is proved in Section 3.
+Section 4 integrates this estimate and completes the proof of
+Theorem \ref{thm:main} using the lower bound and transference result
+of \cite{BT}. Section 5 gives the divisor-pair application.
+The results determine orders of magnitude; they do not provide a
+leading constant or settle the weighted range below $16/17$.
+
+\section{Prime sums and a concentration majorant}
+
+Throughout Sections 2--4, fix $z>0$ and $\rho\in\Mz$.
+For each real $x\ge3$, put $T=\log x$. For $w\ge0$, define
+\[
+  S_\rho(x)=\sum_{p<x}\frac{\rho(p)}p,
+  \qquad
+  H_x(w)=\sum_{p<x}\frac{\rho(p)}p(1-\cos(w\log p)).
+\]
+The following standard prime-sum estimates are the partial-summation
+estimates of \cite[(5.9)]{BT}, in their uniform form on the fixed
+frequency interval $[0,2]$.
+
+\begin{lemma}\label{lem:prime-sums}
+For $\rho\in\Mz$,
+\begin{equation}\label{eq:prime-sums}
+  S_\rho(x)=z\log T+O_\rho(1),
+  \qquad
+  H_x(w)=z\log(1+wT)+O_\rho(1)
+  \quad (0\le w\le2),
+\end{equation}
+uniformly in $x\ge3$ and $w$.
+\end{lemma}
+
+Let $i$ denote the imaginary unit. For a positive integer $n$ and
+$\theta\in\R$, define the divisor Fourier sum
+\[
+  \tau(n,\theta)=\sum_{d\mid n}d^{i\theta},
+  \qquad d^{i\theta}=e^{i\theta\log d}.
+\]
+The following estimate was first proved by Hooley \cite{Hooley} in
+1979; see also Hall and Tenenbaum \cite[Theorem 65]{HT}.
+
+\begin{lemma}\label{lem:majorant}
+There is an absolute constant $C$ such that
+\begin{equation}\label{eq:majorant}
+  \Delta(n)\le C\int_0^1|\tau(n,\theta)|\,\mathrm{d}\theta
+  \qquad (n\ge1).
+\end{equation}
+\end{lemma}
+
+\section{The two-frequency estimate}
+
+Let $\Sx$ be the finite set of all squarefree positive integers (that
+is, integers divisible by no prime square) whose prime factors are less
+than $x$, including $1$. No condition $n\le x$ is imposed in this
+definition. For $0\le\theta,\phi\le1$ put
+\[
+  F_x(\theta,\phi)
+  =\sum_{n\in\Sx}\frac{\rho(n)}n
+    |\tau(n,\theta)\tau(n,\phi)|.
+\]
+
+\begin{proposition}\label{prop:two-frequency}
+Uniformly for $0\le\theta,\phi\le1$,
+\begin{equation}\label{eq:two-frequency}
+  F_x(\theta,\phi)\ll_\rho
+  \frac{T^{4z}}
+  {(1+\theta T)^z(1+\phi T)^z(1+|\theta-\phi|T)^{z/8}}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For each $p<x$ write
+\[
+  A_p=|\cos(\theta\log p/2)|,
+  \qquad B_p=|\cos(\phi\log p/2)|.
+\]
+Multiplicativity on squarefree integers gives the exact finite Euler
+product
+\begin{equation}\label{eq:euler-product}
+  F_x(\theta,\phi)=\prod_{p<x}
+  \left(1+\frac{4\rho(p)A_pB_p}{p}\right).
+\end{equation}
+For real numbers $a$ and $b$, put $A=|\cos(a/2)|$ and
+$B=|\cos(b/2)|$. Then
+\begin{equation}\label{eq:quadratic-identity}
+  4AB=2+\cos a+\cos b-2(A-B)^2.
+\end{equation}
+Set
+\[
+  D_x(\theta,\phi)=\sum_{p<x}\frac{\rho(p)}p(A_p-B_p)^2.
+\]
+Using $\log(1+v)\le v$ for $v\ge0$ in \eqref{eq:euler-product}, and
+then \eqref{eq:quadratic-identity}, we obtain
+\begin{equation}\label{eq:log-bound}
+  \log F_x(\theta,\phi)\le
+  4S_\rho(x)-H_x(\theta)-H_x(\phi)-2D_x(\theta,\phi).
+\end{equation}
+
+Since $0\le A,B\le1$, we have $(A^2-B^2)^2\le4(A-B)^2$.
+As $A^2-B^2=(\cos a-\cos b)/2$, this yields
+\[
+  (A-B)^2\ge\frac{(\cos a-\cos b)^2}{16}.
+\]
+This inequality remains valid when $A+B=0$, without division.
+The identity
+\[
+  (\cos a-\cos b)^2
+  =1+\tfrac12\cos(2a)+\tfrac12\cos(2b)
+  -\cos(a-b)-\cos(a+b)
+\]
+therefore gives
+\begin{align}\label{eq:defect-prime-sums}
+  16D_x(\theta,\phi)
+  &\ge H_x(|\theta-\phi|)+H_x(\theta+\phi)
+      -\tfrac12H_x(2\theta)-\tfrac12H_x(2\phi)\notag\\
+  &=z\log(1+|\theta-\phi|T)
+    +z\log\frac{1+(\theta+\phi)T}
+    {\sqrt{(1+2\theta T)(1+2\phi T)}}+O_\rho(1).
+\end{align}
+All four arguments of $H_x$ lie in $[0,2]$, so the use of
+Lemma \ref{lem:prime-sums} is uniform, including coincident or zero
+frequencies. The second logarithm is nonnegative, since
+\[
+  \{1+(\theta+\phi)T\}^2-(1+2\theta T)(1+2\phi T)
+  =(\theta-\phi)^2T^2.
+\]
+It follows that
+\begin{equation}\label{eq:defect-bound}
+  D_x(\theta,\phi)\ge
+  \frac z{16}\log(1+|\theta-\phi|T)-O_\rho(1).
+\end{equation}
+Substituting \eqref{eq:prime-sums} and \eqref{eq:defect-bound} into
+\eqref{eq:log-bound}, then exponentiating, proves
+\eqref{eq:two-frequency}.
+\end{proof}
+
+\section{The integral and the harmonic moment}
+
+\begin{lemma}\label{lem:integral}
+For $z>0$ and $T\ge1$, put $a=z/8$ and
+\[
+  J_z(T)=\int_0^T\int_0^T
+  \frac{\mathrm{d}u\,\mathrm{d}v}{(1+u)^z(1+v)^z(1+|u-v|)^a}.
+\]
+For $z>16/17$ we have $J_z(T)\asymp_z1$.
+For $z=16/17$ we have $J_z(T)\asymp\log(2+T)$.
+\end{lemma}
+
+\begin{proof}
+By symmetry it suffices to integrate over $0\le v\le u\le T$.
+First suppose $16/17\le z<1$, so $0<a<1$.
+On $0\le v\le u/2$ the integral in $v$ is at most a constant
+depending on $z$ times
+\[
+  (1+u)^{-z-a}\int_0^{u/2}(1+v)^{-z}\,\mathrm{d}v
+  \ll_z(1+u)^{1-2z-a}.
+\]
+On $u/2\le v\le u$ it is at most
+\[
+  (1+u)^{-2z}\int_0^{u/2}(1+s)^{-a}\,\mathrm{d}s
+  \ll_z(1+u)^{1-2z-a},
+\]
+where $s=u-v$. Thus
+\[
+  J_z(T)\ll_z\int_0^T(1+u)^{1-17z/8}\,\mathrm{d}u.
+\]
+This is bounded when $17z/8>2$ and is $O(\log(2+T))$ when $17z/8=2$.
+The remaining upper bound follows because $J_z(T)$ is decreasing in $z$.
+
+For the lower bound when $z>16/17$, use $J_z(T)\ge J_z(1)>0$.
+At $z=16/17$, restriction to $1\le u\le T$ and $u/4\le v\le u/2$
+gives
+\[
+  J_{16/17}(T)\gg\int_1^T\frac{\mathrm{d}u}u=\log T.
+\]
+Together with $J_{16/17}(T)\ge J_{16/17}(1)>0$, this proves the
+endpoint comparison for every $T\ge1$.
+\end{proof}
+
+Put
+\[
+  Q_\rho(x)=\sum_{n\in\Sx}\frac{\rho(n)\Delta(n)^2}{n}.
+\]
+
+\begin{proposition}\label{prop:harmonic}
+Let $z\ge16/17$ and $\rho\in\Mz$. If $z>16/17$, then
+\[
+  Q_\rho(x)\asymp_\rho T^{4z-2}.
+\]
+For $z=16/17$,
+\[
+  T^{4z-2}\ll_\rho Q_\rho(x)
+  \ll_\rho T^{4z-2}\log(2+T).
+\]
+\end{proposition}
+
+\begin{proof}
+Squaring \eqref{eq:majorant}, summing over the finite set $\Sx$,
+and interchanging the sum and integrals gives
+\[
+  Q_\rho(x)\ll\int_0^1\int_0^1F_x(\theta,\phi)\,\mathrm{d}\theta\,\mathrm{d}\phi.
+\]
+By Proposition \ref{prop:two-frequency} and the change of variables
+$u=T\theta$, $v=T\phi$, this is
+\[
+  \ll_\rho T^{4z-2}J_z(T).
+\]
+Lemma \ref{lem:integral} proves the required upper bounds.
+
+The lower bound follows from \cite[(1.3), Lemma 3.1, and (2.4)]{BT}
+with $t=2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:main}]
+By \cite[Lemma 3.1 and (2.4)]{BT},
+\begin{equation}\label{eq:transference}
+  \sum_{n\le x}\rho(n)\Delta(n)^2
+  \asymp_\rho\frac{x}{\log x}Q_\rho(x)
+  \qquad (x\ge3).
+\end{equation}
+Proposition \ref{prop:harmonic} proves the theorem.
+\end{proof}
+
+\section{Divisor pairs}
+
+The following application improves \cite[Corollary 1.5]{BT}.
+Here $[m,n]$ denotes the least common multiple and $\lfloor t\rfloor$
+the integer part of $t$.
+
+\begin{corollary}\label{cor:pairs}
+Let $0<\varepsilon<1$. Uniformly for $x\ge3$,
+$x^\varepsilon\le y\le x$, and $N\ge1$,
+\[
+  \sum_{N<m,n\le2N}
+  \left(\left\lfloor\frac{x+y}{[m,n]}\right\rfloor
+       -\left\lfloor\frac{x}{[m,n]}\right\rfloor\right)
+  \ll_\varepsilon y\log x.
+\]
+The indices $(m,n)$ range over ordered pairs.
+Also, uniformly for $x\ge3$ and $N\ge1$,
+\[
+  \sum_{N<m,n\le2N}
+  \left\lfloor\frac{x}{[m,n]}\right\rfloor
+  \ll x\log x.
+\]
+\end{corollary}
+
+\begin{proof}
+We follow the argument of de la Bret\`eche and Tenenbaum for
+\cite[Corollary 1.5]{BT}, using the stronger second-moment estimate in
+Theorem \ref{thm:short}. Reversing the finite sums identifies the
+left side with
+\[
+  \sum_{x<k\le x+y}(\#\{d\mid k:N<d\le2N\})^2.
+\]
+Since $\log2<1$, the number in parentheses is at most $\Delta(k)$.
+Apply Theorem \ref{thm:short} with $\rho=1$.
+The second assertion follows by the same identity over $k\le x$
+and \eqref{eq:unweighted}.
+\end{proof}
+
+\section*{Acknowledgement}
+
+The author thanks the referee for the careful reading and for
+suggestions that shortened the proofs and clarified the relation
+to earlier work.
+
+\section*{AI Declaration}
+
+OpenAI ChatGPT/Codex (GPT-6) assisted with literature research,
+mathematical argument development and checking, calculations, and
+manuscript preparation. The author is responsible for the content
+and final text.
+
+\begin{thebibliography}{9}
+
+\bibitem{BT}
+R. de la Bret\`eche and G. Tenenbaum,
+\textit{On moments of the Erd\H{o}s--Hooley Delta-function},
+arXiv:2512.05652v1 (2025); author version dated 9 October 2026,
+listed as forthcoming in the Quarterly Journal of Mathematics.
+\url{https://tenenb.perso.math.cnrs.fr/PPP/MomentsDeltaRho.pdf}.
+Theorem and lemma numbers here refer to that author version.
+
+\bibitem{HT}
+R. R. Hall and G. Tenenbaum,
+\textit{Divisors}, Cambridge Tracts in Mathematics 90,
+Cambridge University Press, Cambridge, 1988.
+\url{https://doi.org/10.1017/CBO9780511566004}.
+
+\bibitem{Hooley}
+C. Hooley,
+On a new technique and its applications to the theory of numbers,
+\textit{Proc. London Math. Soc.} (3) \textbf{38} (1979), 115--151.
+
+\bibitem{KT}
+D. Koukoulopoulos and T. Tao,
+An upper bound on the mean value of the Erd\H{o}s--Hooley Delta function,
+\textit{Proc. London Math. Soc.} (3) \textbf{127} (2023), 1865--1885.
+\url{https://doi.org/10.1112/plms.12572}.
+
+\bibitem{NT}
+M. Nair and G. Tenenbaum,
+Short sums of certain arithmetic functions,
+\textit{Acta Math.} \textbf{180} (1998), 119--144.
+\url{https://tenenb.perso.math.cnrs.fr/PPP/ShortSums.pdf}.
+
+\end{thebibliography}
+\end{document}
